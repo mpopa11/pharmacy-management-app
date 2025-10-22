@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adauga Medicament Comanda</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Adauga Medicament la Comanda</h1>
+
+<div th:if="${codClient != ''}">
+  <p>Client: <span th:text="${codClient}"></span></p>
+</div>
+
+<div th:if="${error}" style="color: red;">
+  <p th:text="${error}"></p>
+</div>
+
+<form action="/adauga_medicament_vanzare" method="post">
+  <input type="hidden" name="codClient" th:value="${codClient}">
+
+  <div th:each="medicament, stat : ${numeMedicamente}">
+    <input type="hidden" name="numeMedicamente" th:value="${medicament}">
+    <input type="hidden" name="cantitati" th:value="${cantitati[stat.index]}">
+  </div>
+
+  <div>
+    <label for="numeMedicament">Nume Medicament:</label>
+    <input type="text" id="numeMedicament" name="numeMedicament">
+  </div>
+  <div>
+    <label for="cantitate">Cantitate:</label>
+    <input type="text" id="cantitate" name="cantitate">
+  </div>
+  <button type="submit">Adauga Medicament</button>
+</form>
+
+<div th:if="${numeMedicamente}">
+  <h2>Vanzare curentă:</h2>
+  <table>
+    <thead>
+    <tr>
+      <th>Medicament</th>
+      <th>Cantitate</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="medicament, stat : ${numeMedicamente}">
+      <td th:text="${medicament}"></td>
+      <td th:text="${cantitati[stat.index]}"></td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<form action="/vanzari" method = 'get'>
+  <button type="submit">Anuleaza</button>
+</form>
+
+<form action="/finalizeaza_vanzare" method="post">
+  <input type="hidden" name="codClient" th:value="${codClient}">
+  <div th:each="medicament, stat : ${numeMedicamente}">
+    <input type="hidden" name="numeMedicamente" th:value="${medicament}">
+    <input type="hidden" name="cantitati" th:value="${cantitati[stat.index]}">
+  </div>
+  <button type="submit">Finalizeaza Vanzarea</button>
+</form>
+
+</body>
+</html>

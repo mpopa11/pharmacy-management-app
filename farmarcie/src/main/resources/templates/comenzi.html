@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Comenzi</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Operatiuni Comenzi</h1>
+<form action="/adaugare-comanda" method="post">
+    <button type="submit">Adaugare Comanda</button>
+</form>
+<form action="/view-comenzi" method="get">
+    <button type="submit">Vizualizare Comenzi</button>
+</form>
+<form action="/detalii-comanda" method="post">
+    <button type="submit">Detalii Comanda</button>
+</form>
+<form action="/home" method="get">
+    <button type="submit">Inapoi</button>
+</form>
+</body>
+</html>

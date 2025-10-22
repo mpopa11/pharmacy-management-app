@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Stocuri</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Lista Stocuri</h1>
+
+<div class="table-container">
+    <table>
+        <thead>
+        <tr>
+            <th>Nume Medicament</th>
+            <th>Nume Distribuitor</th>
+            <th>Cantitate</th>
+            <th>Lot</th>
+            <th>Data Expirare</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="stoc : ${stocuri}">
+            <th th:text="${stoc.numeMedicament}">Nume Medicament</th>
+            <th th:text="${stoc.numeDistribuitor}">Nume Distribuitor</th>
+            <th th:text="${stoc.cantitate}">Cantitate</th>
+            <th th:text="${stoc.lot}">Lot</th>
+            <th th:text="${stoc.dataExpirare}">Data Expirare</th>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:if="${stocuri.isEmpty()}">
+    <p>Nu exista stocuri.</p>
+</div>
+
+<form action="/medicamente" method="post">
+    <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+</body>
+</html>

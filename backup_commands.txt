@@ -1,0 +1,3 @@
+ pg_dump -U postgres -h localhost -p 5432 -d Farmacie -F c -f "C:\Users\Mihai\Desktop\shit\anul3\BD\farmacie\Farmacie_backup.backup"
+
+pg_restore -U postgres -h localhost -p 5432 -d farmacierestored "C:\Users\Mihai\Desktop\shit\anul3\BD\farmacie\Farmacie_backup.backup"

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Selecteaza Distribuitor</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Selecteaza Distribuitor</h1>
+
+<!-- Display error message -->
+<div th:if="${error}" style="color: red;">
+    <p th:text="${error}"></p>
+</div>
+
+<form action="/selecteaza_distribuitor" method="post">
+    <div>
+        <label for="numeDistribuitor">Distribuitor:</label>
+        <input type="text" id="numeDistribuitor" name="numeDistribuitor">
+    </div>
+
+    <button type="submit">Selecteaza Distribuitor</button>
+</form>
+
+<form action="/comenzi" method="get">
+    <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+
+</body>
+</html>

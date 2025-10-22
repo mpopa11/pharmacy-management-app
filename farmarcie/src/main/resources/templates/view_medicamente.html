@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista Medicamente</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Lista Medicamente</h1>
+
+<div class="table-container">
+  <table>
+    <thead>
+    <tr>
+        <th>Nume Medicament</th>
+        <th>Substanta Activa</th>
+        <th>Forma</th>
+        <th>Doza</th>
+        <th>Producator</th>
+        <th>Pret</th>
+        <th>Disponibil</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="medicament : ${medicamente}">
+        <td th:text="${medicament.nume}">Nume Medicament</td>
+        <td th:text="${medicament.substantaActiva}">Substanta Activa</td>
+        <td th:text="${medicament.forma}">Forma</td>
+        <td th:text="${medicament.doza}">Doza</td>
+        <td th:text="${medicament.numeProducator}">Producator</td>
+        <td th:text="${medicament.pret}">Pret</td>
+        <td th:text="${medicament.dispobibil ? 'Da' : 'Nu'}">Disponibil</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<div th:if="${medicamente.isEmpty()}">
+  <p>Nu există medicamente.</p>
+</div>
+
+<form action="/medicamente" method="post">
+  <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+</body>
+</html>

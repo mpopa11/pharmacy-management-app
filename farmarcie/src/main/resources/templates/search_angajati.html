@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cautare Angajati</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<h1>Cautare Angajati</h1>
+
+<div th:if="${error}" style="color: red;">
+  <p th:text="${error}"></p>
+</div>
+
+<form action="/search_angajati" method="get">
+  <!-- Name -->
+  <label for="nume">Nume:</label>
+  <input type="text" id="nume" name="nume" placeholder="Introduceti numele"><br><br>
+
+  <!-- Surname -->
+  <label for="prenume">Prenume:</label>
+  <input type="text" id="prenume" name="prenume" placeholder="Introduceti prenumele"><br><br>
+
+  <!-- Username -->
+  <label for="username">Username:</label>
+  <input type="text" id="username" name="username" placeholder="Introduceti username-ul"><br><br>
+
+  <!-- CNP -->
+  <label for="cnp">CNP:</label>
+  <input type="text" id="cnp" name="cnp" placeholder="Introduceti CNP-ul"><br><br>
+
+  <!-- City -->
+  <label for="oras">Oras:</label>
+  <input type="text" id="oras" name="oras" placeholder="Introduceti orasul"><br><br>
+
+  <!-- Sex -->
+  <label for="sex">Sex (m/f):</label>
+  <input type="text" id="sex" name="sex" maxlength="1" placeholder="m sau f"><br><br>
+
+  <!-- Minimum Salary -->
+  <label for="minSalariu">Salariu Minim:</label>
+  <input type="text" id="minSalariu" name="minSalariu" placeholder="Introduceti salariul minim"><br><br>
+
+  <!-- Maximum Salary -->
+  <label for="maxSalariu">Salariu Maxim:</label>
+  <input type="text" id="maxSalariu" name="maxSalariu" placeholder="Introduceti salariul maxim"><br><br>
+
+  <!-- isAdmin -->
+  <label for="isAdmin">Admin:</label>
+  <input type="text" id="isAdmin" name="isAdmin" placeholder="da/nu"><br><br>
+
+  <!-- isActiv -->
+  <label for="isActiv">Activ:</label>
+  <input type="text" id="isActiv" name="isActiv" placeholder="da/nu"><br><br>
+
+  <!-- Min Data Ansterii (Birth Date) -->
+  <label for="minDataNasterii">Min Data Nasterii:</label>
+  <input type="date" id="minDataNasterii" name="minDataNasterii"><br><br>
+
+  <!-- Max Data Ansterii (Birth Date) -->
+  <label for="maxDataNasterii">Max Data Nasterii:</label>
+  <input type="date" id="maxDataNasterii" name="maxDataNasterii"><br><br>
+
+  <!-- Min Data Angajarii (Hire Date) -->
+  <label for="minDataAngajarii">Min Data Angajarii:</label>
+  <input type="date" id="minDataAngajarii" name="minDataAngajarii"><br><br>
+
+  <!-- Max Data Angajarii (Hire Date) -->
+  <label for="maxDataAngajarii">Max Data Angajarii:</label>
+  <input type="date" id="maxDataAngajarii" name="maxDataAngajarii"><br><br>
+
+  <!-- Submit Button -->
+  <button type="submit">Cauta</button>
+</form>
+
+<form action="/angajati" method="get">
+  <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Clienților</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Lista Clienților</h1>
+
+<div class="table-container">
+    <table>
+        <thead>
+        <tr>
+            <th>Cod Client</th>
+            <th>Nume</th>
+            <th>Prenume</th>
+            <th>Telefon</th>
+            <th>Email</th>
+            <th>Total Cheltuit</th>
+            <th>Discount</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="client : ${clienti}">
+            <td th:text="${client.codClient}"></td>
+            <td th:text="${client.nume}"></td>
+            <td th:text="${client.prenume}"></td>
+            <td th:text="${client.telefon}"></td>
+            <td th:text="${client.email}"></td>
+            <td th:text="${client.totalCheltuit}"></td>
+            <td th:text="${client.discount}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:if="${clienti.isEmpty()}">
+    <p>Nu există clienți înregistrați.</p>
+</div>
+
+<form action="/clienti" method="get">
+    <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cautare Medicament</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<h1>Cautare Medicament</h1>
+
+<div th:if="${error}" style="color: red;">
+  <p th:text="${error}"></p>
+</div>
+
+<form action="/cautare_medicamente" method="post">
+  <div>
+    <label for="nume">Nume:</label>
+    <input type="text" id="nume" name="nume">
+  </div>
+
+  <div>
+    <label for="substanta_activa">Substanta activa:</label>
+    <input type="text" id="substanta_activa" name="substanta_activa">
+  </div>
+
+  <div>
+    <label for="forma" >Forma:</label>
+    <input type="text" id="forma" name="forma">
+  </div>
+
+  <div>
+    <label for="doza">Doza:</label>
+    <input type="text" id="doza" name="doza">
+  </div>
+
+  <button type="submit">Cauta</button>
+</form>
+
+<form action="/medicamente" method="post">
+  <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+</body>
+</html>

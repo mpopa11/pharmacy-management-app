@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Schimba Salariu</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Schimba Salariu</h1>
+
+<!-- Display error message -->
+<div th:if="${error}" style="color: red;">
+  <p th:text="${error}"></p>
+</div>
+
+<form action="/schimbare_salariu" method="post">
+  <div>
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username">
+  </div>
+
+  <div>
+      <label for="salariu">Salariu:</label>
+      <input type="text" id="salariu" name="salariu">
+  </div>
+
+  <button type="submit">Confirma</button>
+</form>
+
+<form action="/angajati" method="get">
+  <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+
+</body>
+</html>

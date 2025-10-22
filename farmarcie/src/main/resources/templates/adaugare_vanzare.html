@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Selecteaza Client</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Selecteaza Client</h1>
+
+<!-- Display error message -->
+<div th:if="${error}" style="color: red;">
+  <p th:text="${error}"></p>
+</div>
+
+<form action="/selecteaza_client" method="post">
+  <div>
+    <label for="codClient">Client:</label>
+    <input type="text" id="codClient" name="codClient">
+  </div>
+
+  <button type="submit">Selecteaza Client</button>
+</form>
+
+<form action="/vanzari" method="get">
+  <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+
+</body>
+</html>

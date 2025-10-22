@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adauga Producator</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Adauga Producator</h1>
+
+<!-- Display error message -->
+<div th:if="${error}" style="color: red;">
+  <p th:text="${error}"></p>
+</div>
+
+
+
+<form action="/adaugare_producator" method="post">
+    <div>
+        <label for="nume">Nume:</label>
+        <input type="text" id="nume" name="nume">
+    </div>
+
+    <div>
+        <label for="telefon">Telefon:</label>
+        <input type="text" id="telefon" name="telefon">
+    </div>
+
+    <div>
+        <label for="email">Email:</label>
+        <input type="text" id="email" name="email">
+    </div>
+
+    <div>
+        <label for="tara">Tara:</label>
+        <input type="text" id="tara" name="tara">
+    </div>
+
+    <div>
+        <label for="oras">Oras:</label>
+        <input type="text" id="oras" name="oras">
+    </div>
+
+    <div>
+        <label for="strada">Strada:</label>
+        <input type="text" id="strada" name="strada">
+    </div>
+
+    <div>
+        <label for="numar">Numar:</label>
+        <input type="text" id="numar" name="numar">
+    </div>
+
+  <button type="submit">Adauga Producator</button>
+</form>
+
+<form action="/producatori" method="post">
+  <button type="submit">Inapoi</button>
+</form>
+
+</body>
+</html>

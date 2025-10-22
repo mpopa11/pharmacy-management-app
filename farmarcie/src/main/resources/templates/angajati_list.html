@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista Angajați</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<h1>Lista Angajaților</h1>
+
+<!-- Table displaying the list of employees -->
+<div class="table-container">
+<table border="1">
+  <thead>
+  <tr>
+    <th>Nume</th>
+    <th>Prenume</th>
+    <th>Username</th>
+    <th>CNP</th>
+    <th>Oras</th>
+    <th>Sex</th>
+    <th>Salariu</th>
+    <th>Data Nașterii</th>
+    <th>Data Angajării</th>
+    <th>Status</th>
+    <th>Admin</th>
+  </tr>
+  </thead>
+  <tbody>
+  <!-- Loop through the list of angajati and display each row -->
+  <tr th:each="angajat : ${angajati}">
+    <td th:text="${angajat.nume}"></td>
+    <td th:text="${angajat.prenume}"></td>
+    <td th:text="${angajat.username}"></td>
+    <td th:text="${angajat.cnp}"></td>
+    <td th:text="${angajat.oras}"></td>
+    <td th:text="${angajat.sex}"></td>
+    <td th:text="${angajat.salariu}"></td>
+    <td th:text="${angajat.dataNasterii}"></td>
+    <td th:text="${angajat.dataAngajarii}"></td>
+    <td>
+      <span th:text="${angajat.isActiv ? 'Activ' : 'Inactiv'}"></span>
+    </td>
+    <td>
+      <span th:text="${angajat.isActiv ? 'Da' : 'Nu'}"></span>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</div>
+
+<div th:if="${angajati.isEmpty()}">
+  <p>Nu există angajați înregistrați.</p>
+</div>
+
+<form action="/search-angajati" method="get">
+  <button type="submit">Inapoi</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cautare Comanda</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<h1>Cautare Comanda</h1>
+
+<div th:if="${error}" style="color: red;">
+  <p th:text="${error}"></p>
+</div>
+
+<form action="/cautare_comanda" method="post">
+  <div>
+    <label for="cod">Cod Comanda:</label>
+    <input type="text" id="cod" name="cod">
+  </div>
+  <button type="submit">Cauta</button>
+</form>
+
+<form action="/comenzi" method="get">
+  <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+</body>
+</html>

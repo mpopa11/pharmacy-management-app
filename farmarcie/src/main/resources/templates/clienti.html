@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clienti Operations</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Operatiuni Clienti</h1>
+<form action="/adaugare-client" method="post">
+    <button type="submit">Adaugare Client</button>
+</form>
+<form action="/stergere-client" method="post">
+    <button type="submit">Stergere Client</button>
+</form>
+<form action="/view-clienti" method="get">
+    <button type="submit">Vizualizare Clienti</button>
+</form>
+<form action="/home" method="get">
+    <button type="submit">Inapoi</button>
+</form>
+</body>
+</html>

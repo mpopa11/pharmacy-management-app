@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Distribuitori</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Lista Distribuitori</h1>
+
+<div class="table-container">
+    <table>
+        <thead>
+        <tr>
+            <th>Nume Distribuitor</th>
+            <th>Telefon</th>
+            <th>Email</th>
+            <th>Oras</th>
+            <th>Strada</th>
+            <th>Numar</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="distribuitor : ${distribuitori}">
+            <td th:text="${distribuitor.nume}">Nume distribuitor</td>
+            <td th:text="${distribuitor.telefon}">Telefon</td>
+            <td th:text="${distribuitor.email}">Email</td>
+            <td th:text="${distribuitor.oras}">Oras</td>
+            <td th:text="${distribuitor.strada}">Strada</td>
+            <td th:text="${distribuitor.numar}">Numar</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:if="${distribuitori.isEmpty()}">
+    <p>Nu există distribuitori.</p>
+</div>
+
+<form action="/distribuitori" method="post">
+    <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+</body>
+</html>

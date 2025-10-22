@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Schimba Pret</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Schimba Pret</h1>
+
+<!-- Display error message -->
+<div th:if="${error}" style="color: red;">
+    <p th:text="${error}"></p>
+</div>
+
+<form action="/change_price" method="post">
+    <div>
+        <label for="nume">Nume Medicament:</label>
+        <input type="text" id="nume" name="nume">
+    </div>
+
+    <div>
+        <label for="pret">Pret:</label>
+        <input type="text" id="pret" name="pret">
+    </div>
+
+    <button type="submit">Confirma</button>
+</form>
+
+<form action="/medicamente" method="post">
+    <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+
+</body>
+</html>

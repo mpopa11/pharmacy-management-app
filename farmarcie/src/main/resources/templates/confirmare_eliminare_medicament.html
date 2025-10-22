@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmare Stergere Medicament</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Confirmare Stergere Medicament</h1>
+
+<p>Sunteți sigur că doriți să eliminati medicamentul <strong th:text="${nume}"></strong>?</p>
+
+<form action="/eliminare-medicament-final" method="post">
+    <input type="hidden" name="nume" th:value="${nume}">
+    <button type="submit">Confirm</button>
+</form>
+
+<form action="/medicamente" method="post">
+    <button type="submit">Anulează</button>
+</form>
+
+</body>
+</html>

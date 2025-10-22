@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medicamente Operations</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Operatiuni Medicamente</h1>
+<form action="/view-medicamente" method="get">
+    <button type="submit">Vizualizare Medicamente</button>
+</form>
+<form action="/view-stoc" method="get">
+    <button type="submit">Vizualizare Stoc</button>
+</form>
+<form action="/cautare-medicamente" method="post">
+    <button type="submit">Cauta Medicament</button>
+</form>
+<form action="/adaugare-medicament" method="post">
+    <button type="submit">Adaugare Medicament</button>
+</form>
+<form action="/eliminare-medicament" method="post">
+    <button type="submit">Eliminare Medicament</button>
+</form>
+<form action="/change-price" method="post">
+    <button type="submit">Modificare Pret</button>
+</form>
+<form action="/remove-old-empty-stock" method="post">
+    <button type="submit">Stergere Stoc Vechi/Gol</button>
+</form>
+<form action="/home" method="get">
+    <button type="submit">Inapoi</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sterge Angajat</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Sterge Angajat</h1>
+
+<!-- Display error message -->
+<div th:if="${error}" style="color: red;">
+    <p th:text="${error}"></p>
+</div>
+
+<form action="/eliminare-angajat" method="post">
+    <div>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username">
+    </div>
+
+    <button type="submit">Sterge Angajat</button>
+</form>
+
+<form action="/angajati" method="get">
+    <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista Producatori</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Lista Producatori</h1>
+
+<div class="table-container">
+  <table>
+    <thead>
+    <tr>
+      <th>Nume Producator</th>
+      <th>Telefon</th>
+      <th>Email</th>
+      <th>Tara</th>
+      <th>Oras</th>
+      <th>Strada</th>
+      <th>Numar</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="producator : ${producatori}">
+      <td th:text="${producator.nume}">Nume Producator</td>
+      <td th:text="${producator.telefon}">Telefon</td>
+      <td th:text="${producator.email}">Email</td>
+      <td th:text="${producator.tara}">Tara</td>
+      <td th:text="${producator.oras}">Oras</td>
+      <td th:text="${producator.strada}">Strada</td>
+      <td th:text="${producator.numar}">Numar</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<div th:if="${producatori.isEmpty()}">
+  <p>Nu există producatori.</p>
+</div>
+
+<form action="/producatori" method="post">
+  <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+</body>
+</html>

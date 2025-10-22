@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adauga Medicament</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Adauga Medicament</h1>
+
+<!-- Display error message -->
+<div th:if="${error}" style="color: red;">
+  <p th:text="${error}"></p>
+</div>
+
+<form action="/adaugare_medicament" method="post">
+  <div>
+    <label for="nume">Nume:</label>
+    <input type="text" id="nume" name="nume">
+  </div>
+
+  <div>
+    <label for="substanta_activa">Substanta activa:</label>
+    <input type="text" id="substanta_activa" name="substanta_activa">
+  </div>
+
+  <div>
+    <label for="forma" >Forma:</label>
+    <input type="text" id="forma" name="forma">
+  </div>
+
+  <div>
+      <label for="doza">Doza:</label>
+      <input type="text" id="doza" name="doza">
+  </div>
+
+  <div>
+    <label for="pret">Pret:</label>
+    <input type="text" id="pret" name="pret">
+  </div>
+
+  <div>
+      <label for="producator">Producator:</label>
+      <input type="text" id="producator" name="producator">
+  </div>
+
+
+  <button type="submit">Adauga Medicament</button>
+</form>
+
+<form action="/medicamente" method="post">
+  <button type="submit">Inapoi</button>
+</form>
+
+</body>
+</html>

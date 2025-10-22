@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalii Bon</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Detalii Bon</h1>
+
+<div class="table-container">
+  <table>
+    <thead>
+    <tr>
+      <th>Medicament</th>
+      <th>Cantitate</th>
+      <th>Pret Unitar</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="medicament : ${bon}">
+      <td th:text="${medicament.numeMedicament}"></td>
+      <td th:text="${medicament.cantitate}"></td>
+      <td th:text="${medicament.pretUnitar}"></td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<div th:if="${bon.isEmpty()}">
+  <p>Nu există bonul.</p>
+</div>
+
+<form action="/vanzari" method="get">
+  <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+</body>
+</html>

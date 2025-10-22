@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sterge Medicament</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Sterge Medicament</h1>
+
+<!-- Display error message -->
+<div th:if="${error}" style="color: red;">
+    <p th:text="${error}"></p>
+</div>
+
+<form action="/eliminare_medicament" method="post">
+    <div>
+        <label for="nume">Nume:</label>
+        <input type="text" id="nume" name="nume">
+    </div>
+    <button type="submit">Sterge Medicament</button>
+</form>
+
+<form action="/medicamente" method="post">
+    <button type="submit">Inapoi</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistici</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Statistici</h1>
+
+<h2>Statistici Financiare:</h2>
+<div class="table-container">
+    <table>
+        <thead>
+        <tr>
+            <th>Perioada</th>
+            <th>Bani Câștigați</th>
+            <th>Bani Cheltuiți</th>
+            <th>Profit</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Azi</td>
+            <td th:text="${moneyMadeToday != null ? moneyMadeToday : 0}"></td>
+            <td th:text="${moneySpentToday != null ? moneySpentToday : 0}"></td>
+            <td th:text="${profitToday != null ? profitToday : 0}"></td>
+        </tr>
+        <tr>
+            <td>Luna Aceasta</td>
+            <td th:text="${moneyMadeThisMonth != null ? moneyMadeThisMonth : 0}"></td>
+            <td th:text="${moneySpentThisMonth != null ? moneySpentThisMonth : 0}"></td>
+            <td th:text="${moneyMadeThisMonth != null && moneySpentThisMonth != null ? moneyMadeThisMonth - moneySpentThisMonth : 0}"></td>
+        </tr>
+        <tr>
+            <td>Anul Acesta</td>
+            <td th:text="${moneyMadeThisYear != null ? moneyMadeThisYear : 0}"></td>
+            <td th:text="${moneySpentThisYear != null ? moneySpentThisYear : 0}"></td>
+            <td th:text="${moneyMadeThisYear != null && moneySpentThisYear != null ? moneyMadeThisYear - moneySpentThisYear : 0}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<h2>Cei mai vanduti producatori:</h2>
+<div class = "table-container">
+    <table>
+        <thead>
+        <tr>
+            <th>Producator</th>
+            <th>Incasari </th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="producator : ${bestPerformingProducers}">
+            <td th:text="${producator.keySet()[0]}"></td>
+            <td th:text="${producator.values()[0]}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2>Cele mai vandute medicamente:</h2>
+<div class = "table-container">
+    <table>
+        <thead>
+        <tr>
+            <th>Nume</th>
+            <th>Cantitate Vanduta</th>
+            <th>Valoare Totala</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="stat : ${medicamentStatistics}">
+            <td th:text="${stat.values()[0]}">  </td>
+            <td th:text="${stat.values()[1]}"></td>
+            <td th:text="${stat.values()[2]}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2>Cheltuieli Clienti si Discount-uri</h2>
+<div class = "table-container">
+    <table>
+        <thead>
+        <tr>
+            <th>Cod Client</th>
+            <th>Nume Client</th>
+            <th>Cheltuit (fara discount)</th>
+            <th>Cheltuit (cu discount)</th>
+            <th>Discount</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="client : ${clientSpendingDetails}">
+            <td th:text="${client.values()[0]}"></td>
+            <td th:text="${client.values()[1]}"></td>
+            <td th:text="${client.values()[2]}"></td>
+            <td th:text="${client.values()[3]}"></td>
+            <td th:text="${client.values()[4]}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2>Statistici Comenzi-Angajati:</h2>
+<div class = 'table-container'>
+    <table>
+        <thead>
+        <tr>
+            <th>Nume</th>
+            <th>Numar Comenzi</th>
+            <th>Valoare Comenzi</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="angajat : ${angajatiCommandDetails}">
+            <td th:text="${angajat.values()[0]}"></td>
+            <td th:text="${angajat.values()[1]}"></td>
+            <td th:text="${angajat.values()[2]}"></td>
+        </tbody>
+    </table>
+</div>
+
+<h2>Statistici Vanzari-Angajati:</h2>
+<div class = 'table-container'>
+    <table>
+        <thead>
+        <tr>
+            <th>Nume</th>
+            <th>Numar Vanzari</th>
+            <th>Valoare Vanzari</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="angajat : ${angajatiVanzariDetails}">
+            <td th:text="${angajat.values()[0]}"></td>
+            <td th:text="${angajat.values()[1]}"></td>
+            <td th:text="${angajat.values()[2]}"></td>
+        </tbody>
+    </table>
+</div>
+<form action="/home" method="get">
+    <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+</body>
+</html>

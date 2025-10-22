@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Adauga Angajat</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Adauga Angajat</h1>
+
+<!-- Display error message -->
+<div th:if="${error}" style="color: red;">
+    <p th:text="${error}"></p>
+</div>
+
+<form action="/add-employee" method="post">
+    <div>
+        <label for="nume">Nume:</label>
+        <input type="text" id="nume" name="nume">
+    </div>
+
+    <div>
+        <label for="prenume">Prenume:</label>
+        <input type="text" id="prenume" name="prenume">
+    </div>
+
+    <div>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username">
+    </div>
+
+    <div>
+        <label for="parola">Parola:</label>
+        <input type="password" id="parola" name="parola">
+    </div>
+
+    <div>
+        <label for="isAdmin">Admin:</label>
+        <input type="checkbox" id="isAdmin" name="isAdmin">
+    </div>
+
+    <div>
+        <label for="cnp">CNP:</label>
+        <input type="text" id="cnp" name="cnp">
+    </div>
+
+    <div>
+        <label for="sex">Sex:</label>
+        <input type="text" id="sex" name="sex" maxlength="1" placeholder="M or F">
+    </div>
+
+    <div>
+        <label for="oras">Oras:</label>
+        <input type="text" id="oras" name="oras">
+    </div>
+
+    <div>
+        <label for="strada">Strada:</label>
+        <input type="text" id="strada" name="strada">
+    </div>
+
+    <div>
+        <label for="numar">Numar:</label>
+        <input type="text" id="numar" name="numar">
+    </div>
+
+    <div>
+        <label for="telefon">Telefon:</label>
+        <input type="text" id="telefon" name="telefon">
+    </div>
+
+    <div>
+        <label for="dataNasterii">Data Nasterii:</label>
+        <input type="date" id="dataNasterii" name="dataNasterii">
+    </div>
+
+    <div>
+        <label for="salariu">Salariu:</label>
+        <input type="text" id="salariu" name="salariu">
+    </div>
+
+    <button type="submit">Adauga Angajat</button>
+</form>
+
+<form action="/angajati" method="get">
+<button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+
+</body>
+</html>

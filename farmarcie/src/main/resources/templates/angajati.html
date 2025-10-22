@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Angajati Operations</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Operatiuni Angajati</h1>
+<form action="/adaugare-angajat" method="post">
+  <button type="submit">Adaugare Angajat</button>
+</form>
+<form action="/stergere-angajat" method="post">
+  <button type="submit">Stergere Angajat</button>
+</form>
+<form action="/view-angajati" method="get">
+  <button type="submit">Vizualizare Angajati</button>
+</form>
+<form action="/search-angajati" method="get">
+  <button type="submit">Cautare Angajati</button>
+</form>
+<form action="/schimbare-salariu" method="post">
+  <button type="submit">Schimbare Salariu</button>
+</form>
+<form action="/schimbare-admin" method="post">
+  <button type="submit">Schimbare Admin</button>
+</form>
+<form action="/home" method="get">
+  <button type="submit">Inapoi</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Adauga Client</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Adauga Client</h1>
+
+<!-- Display error message -->
+<div th:if="${error}" style="color: red;">
+    <p th:text="${error}"></p>
+</div>
+
+<form action="/adaugare_client" method="post">
+    <div>
+        <label for="nume">Nume:</label>
+        <input type="text" id="nume" name="nume">
+    </div>
+
+    <div>
+        <label for="prenume">Prenume:</label>
+        <input type="text" id="prenume" name="prenume">
+    </div>
+
+    <div>
+        <label for="telefon">Telefon:</label>
+        <input type="text" id="telefon" name="telefon">
+    </div>
+
+    <div>
+        <label for="mail">Mail:</label>
+        <input type="text" id="mail" name="mail">
+    </div>
+
+
+    <button type="submit">Adauga Client</button>
+</form>
+
+<form action="/clienti" method="get">
+    <button type="submit">Inapoi</button>
+</form>
+
+</body>
+</html>

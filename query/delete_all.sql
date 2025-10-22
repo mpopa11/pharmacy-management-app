@@ -1,0 +1,1 @@
+drop table angajati, bonuri, clienti, comenzi, detalii_bonuri, detalii_comenzi, distribuitori, medicamente, producatori, stocuri

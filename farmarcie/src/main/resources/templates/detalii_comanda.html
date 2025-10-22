@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalii Comanda</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Detalii Comanda</h1>
+
+<div class="table-container">
+  <table>
+    <thead>
+    <tr>
+        <th>Medicament</th>
+        <th>Cantitate</th>
+        <th>Pret Unitar</th>
+        <th>Producator</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="medicament : ${comanda}">
+      <td th:text="${medicament.numeMedicament}"></td>
+      <td th:text="${medicament.cantitate}"></td>
+      <td th:text="${medicament.pretUnitar}"></td>
+      <td th:text="${medicament.numeProducator}"></td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<div th:if="${comanda.isEmpty()}">
+  <p>Nu există comanda.</p>
+</div>
+
+<form action="/comenzi" method="get">
+  <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+</body>
+</html>

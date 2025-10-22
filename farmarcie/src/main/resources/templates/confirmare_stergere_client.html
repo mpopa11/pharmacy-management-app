@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmare Stergere Client</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Confirmare Stergere Client</h1>
+
+<p>Sunteți sigur că doriți să ștergeți clientul cu codul <strong th:text="${codClient}"></strong>?</p>
+
+<form action="/stergere_client_final" method="post">
+    <input type="hidden" name="codClient" th:value="${codClient}">
+    <button type="submit">Confirm</button>
+</form>
+
+<form action="/clienti" method="post">
+    <button type="submit">Anulează</button>
+</form>
+
+</body>
+</html>

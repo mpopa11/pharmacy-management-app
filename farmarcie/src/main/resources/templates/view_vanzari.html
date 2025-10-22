@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista Bonurilor</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Lista Bonurilor</h1>
+
+<div class="table-container">
+  <table>
+    <thead>
+    <tr>
+      <th>Cod Bon</th>
+      <th>Nume Angajat</th>
+      <th>Prenume Angajat</th>
+      <th>Cod Client</th>
+      <th>Data Bon</th>
+      <th>Valoare</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="bon : ${bonuri}">
+      <td th:text="${bon.codBon}"></td>
+      <td th:text="${bon.numeAngajat}"></td>
+      <td th:text="${bon.prenumeAngajat}"></td>
+      <td th:text="${bon.codClient}"></td>
+      <td th:text="${bon.dataBon}"></td>
+      <td th:text="${bon.valoare}"></td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<div th:if="${bonuri.isEmpty()}">
+  <p>Nu există bonuri.</p>
+</div>
+
+<form action="/vanzari" method="get">
+  <button type="submit" class="buton_inapoi_tabel">Inapoi</button>
+</form>
+</body>
+</html>
